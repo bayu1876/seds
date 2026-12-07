@@ -1,9 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
-import { auth } from "@/lib/api";
 import { usePermissions } from "@/lib/permissions";
 import type { PermissionRequirement } from "@/lib/route-access";
 
@@ -51,15 +50,8 @@ export default function Sidebar({
   onClose?: () => void;
 } = {}) {
   const pathname = usePathname();
-  const [user, setUser] = useState<any>(null);
-  const [mounted, setMounted] = useState(false);
   const prevPath = useRef(pathname);
   const { has, hasAll, hasRole } = usePermissions();
-
-  useEffect(() => {
-    setMounted(true);
-    setUser(auth.getUser());
-  }, []);
 
   useEffect(() => {
     if (prevPath.current !== pathname && mobileOpen) {
@@ -78,34 +70,6 @@ export default function Sidebar({
   const visibleMain = mainItems.filter(isVisible);
   const visibleAdmin = adminItems.filter(isVisible);
 
-  const userName = user?.full_name || "User";
-  const userName2 = user?.username || "";
-
-  const handleLogout = () => {
-    auth.logout();
-    window.location.href = "/login";
-  };
-
-  const Brand = ({ showClose = false }: { showClose?: boolean }) => (
-    <div className="p-5 border-b border-slate-800 flex items-start justify-between gap-2">
-      <div className="flex flex-col items-center text-center flex-1 min-w-0">
-        <img src="/logo.svg" alt="SEDS Logo" className="w-14 h-14 object-contain" />
-        <p className="text-[10px] leading-snug text-slate-400 mt-2 uppercase tracking-wide">
-          SUNAN ENTERPRISE DOCUMENT MANAGEMENT SYSTEM (SEDS)
-        </p>
-      </div>
-      {showClose && (
-        <button
-          onClick={onClose}
-          className="md:hidden text-slate-400 hover:text-white p-1 -mr-1"
-          aria-label="Close menu"
-        >
-          ✕
-        </button>
-      )}
-    </div>
-  );
-
   const ItemLink = ({ item }: { item: NavItem }) => {
     const isActive = pathname === item.href;
     return (
@@ -113,8 +77,8 @@ export default function Sidebar({
         href={item.href}
         className={
           isActive
-            ? "flex items-center gap-3 px-4 py-2.5 rounded-xl bg-slate-800 text-white"
-            : "flex items-center gap-3 px-4 py-2.5 rounded-xl text-slate-400 hover:bg-slate-800 hover:text-white"
+            ? "flex items-center gap-3 px-3 py-2 rounded-lg bg-blue-50 text-blue-700 font-medium"
+            : "flex items-center gap-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-white hover:text-slate-900"
         }
       >
         <span className="w-8 text-center">{item.icon}</span>
@@ -125,13 +89,13 @@ export default function Sidebar({
 
   const NavContent = ({ includeMain = false }: { includeMain?: boolean }) => (
     <>
-      <nav className="flex-1 px-4 py-4 space-y-4 overflow-y-auto">
+      <nav className="px-3 py-4 space-y-5">
         {includeMain && visibleMain.length > 0 && (
           <div>
-            <h2 className="px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <h2 className="px-3 py-2 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
               Menu
             </h2>
-            <div className="space-y-1">
+            <div className="grid grid-cols-2 gap-1 md:grid-cols-1">
               {visibleMain.map((item) => (
                 <ItemLink key={item.name} item={item} />
               ))}
@@ -140,10 +104,10 @@ export default function Sidebar({
         )}
         {visibleAdmin.length > 0 && (
           <div>
-            <h2 className="px-4 py-2 text-xs font-semibold text-slate-500 uppercase tracking-wider">
+            <h2 className="px-3 py-2 text-[10px] font-semibold text-slate-400 uppercase tracking-wider">
               Administration
             </h2>
-            <div className="space-y-1">
+            <div className="grid grid-cols-2 gap-1 md:grid-cols-1">
               {visibleAdmin.map((item) => (
                 <ItemLink key={item.name} item={item} />
               ))}
@@ -151,48 +115,15 @@ export default function Sidebar({
           </div>
         )}
       </nav>
-
-      <div className="p-4 border-t border-slate-800">
-        <button
-          onClick={handleLogout}
-          className="w-full py-2 px-4 bg-red-600 text-white rounded-xl hover:bg-red-700 font-medium text-sm transition-colors"
-        >
-          Logout
-        </button>
-        {mounted && (
-          <>
-            <p className="text-xs text-slate-500 mt-2 text-center">{userName}</p>
-            <p className="text-xs text-slate-500 mt-0 text-center">{userName2}</p>
-          </>
-        )}
-      </div>
     </>
   );
 
   return (
-    <>
-      {/* Desktop sidebar */}
-      <aside className="w-64 bg-slate-900 text-slate-300 h-screen hidden md:flex md:flex-col md:sticky md:top-16 md:self-start">
-        <Brand />
-        <NavContent />
-      </aside>
-
-      {/* Mobile drawer */}
-      <div
-        className={`md:hidden fixed inset-0 z-40 ${mobileOpen ? "" : "pointer-events-none"}`}
-        aria-hidden={!mobileOpen}
-      >
-        <div
-          className={`absolute inset-0 bg-black/50 transition-opacity ${mobileOpen ? "opacity-100" : "opacity-0"}`}
-          onClick={onClose}
-        />
-        <aside
-          className={`absolute left-0 top-0 bottom-0 w-72 max-w-[85vw] bg-slate-900 text-slate-300 flex flex-col transform transition-transform ${mobileOpen ? "translate-x-0" : "-translate-x-full"}`}
-        >
-          <Brand showClose />
-          <NavContent includeMain />
-        </aside>
-      </div>
-    </>
+    <aside
+      aria-label="Main navigation"
+      className={`w-full bg-slate-50 text-slate-700 md:w-64 md:flex-none ${mobileOpen ? "block" : "hidden"} md:block`}
+    >
+      <NavContent includeMain />
+    </aside>
   );
 }

@@ -29,8 +29,8 @@ export default function AppLayout({
     return (
       <div className="min-h-screen bg-slate-50 pt-16">
         <Topbar />
-        <div className="flex pt-4">
-          <aside className="w-64 bg-slate-900 text-slate-300 h-screen hidden md:flex flex-col" />
+        <div className="flex flex-col md:flex-row">
+          <aside className="w-64 bg-slate-50 text-slate-700 hidden md:flex flex-col" />
           <main className="flex-1 min-w-0 p-4 sm:p-6 md:p-8">
             <div className="animate-pulse bg-slate-200 rounded-lg h-96 w-full mx-auto"></div>
           </main>
@@ -62,7 +62,7 @@ function AuthenticatedShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-slate-50 pt-16">
       <Topbar onMenuToggle={() => setMobileMenuOpen((value) => !value)} />
-      <div className="flex pt-4">
+      <div className="flex flex-col md:flex-row">
         <Sidebar
           mobileOpen={mobileMenuOpen}
           onClose={() => setMobileMenuOpen(false)}

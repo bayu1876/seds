@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { api } from "@/lib/api";
+import { usePermissions } from "@/lib/permissions";
 
 interface DashboardSection {
   id: string;
@@ -52,6 +53,7 @@ async function fetchThumb(versionId: string): Promise<string | null> {
 
 export default function DashboardPage() {
   const router = useRouter();
+  const { has, hasAll, hasRole } = usePermissions();
   const [data, setData] = useState<DashboardData>({
     latestMemo: [],
     featuredKnowledge: [],
@@ -171,6 +173,26 @@ export default function DashboardPage() {
     router.push(`/documents?q=${encodeURIComponent(query)}`);
   };
 
+  const adminShortcuts = [
+    { label: "Announcements", href: "/admin/announcements", visible: has("announcement", "view") },
+    { label: "Departments", href: "/admin/departments", visible: has("department", "view") },
+    { label: "Categories", href: "/admin/categories", visible: has("category", "view") },
+    { label: "Tags", href: "/admin/tags", visible: has("tag", "view") },
+    { label: "Users", href: "/admin/users", visible: has("user", "view") },
+    { label: "Roles", href: "/admin/roles", visible: has("role", "view") },
+    {
+      label: "Permissions",
+      href: "/admin/permissions",
+      visible: hasAll([
+        { module: "permission", action: "view" },
+        { module: "role", action: "view" },
+        { module: "role_permission", action: "view" },
+      ]),
+    },
+    { label: "Audit Log", href: "/admin/audit-log", visible: has("audit", "view") },
+    { label: "Settings", href: "/admin/settings", visible: hasRole("SUPER_ADMIN") },
+  ].filter((item) => item.visible);
+
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center h-96">
@@ -214,6 +236,20 @@ export default function DashboardPage() {
         <p className="text-slate-600 mt-1">Find the knowledge you need.</p>
       </div>
 
+      {adminShortcuts.length > 0 && (
+        <nav aria-label="Admin quick links" className="mb-6 flex flex-wrap gap-2">
+          {adminShortcuts.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-medium text-slate-700 transition-colors hover:border-blue-300 hover:text-blue-700"
+            >
+              {item.label} <span aria-hidden="true">→</span>
+            </Link>
+          ))}
+        </nav>
+      )}
+
       {announcements.length > 0 && (
         <div className="mb-6 space-y-3">
           {announcements.map((a) => (
@@ -231,7 +267,7 @@ export default function DashboardPage() {
       )}
 
       <div className="mb-8">
-        <form onSubmit={handleSearch} className="relative">
+        <form onSubmit={handleSearch} className="relative" role="search" aria-label="Search SEDS documents">
           <input
             type="text"
             placeholder="Search documents, SOP, training, policy..."
@@ -310,6 +346,7 @@ export default function DashboardPage() {
             </div>
           )}
         </form>
+        <p className="mt-2 px-1 text-xs text-slate-500">Type to see document suggestions, or press Search to view all results.</p>
       </div>
 
       {nextEvent && (
@@ -340,43 +377,41 @@ export default function DashboardPage() {
         </div>
       )}
 
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-              <span className="inline-flex items-center justify-center w-6 h-6 rounded-full bg-red-100 text-red-700 text-sm font-extrabold" aria-hidden="true">!</span>
+      <div className="mb-8 grid grid-cols-1 gap-6 xl:grid-cols-2">
+        <section aria-labelledby="latest-memo-heading" className="min-w-0">
+          <div className="mb-4">
+            <h2 id="latest-memo-heading" className="flex items-center gap-2 text-xl font-bold text-slate-900">
+              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full bg-red-100 text-sm font-extrabold text-red-700" aria-hidden="true">!</span>
               MEMO Terbaru
             </h2>
             <p className="text-sm text-slate-500">Memo terbaru dari kategori IOM</p>
           </div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {data.latestMemo.length > 0 ? (
-            data.latestMemo.map(renderPubCard)
-          ) : (
-            <div className="col-span-3 bg-white rounded-2xl border border-slate-100 p-12 text-center text-slate-500">
-              <p>Tidak ada MEMO terbaru</p>
-            </div>
-          )}
-        </div>
-      </div>
+          <div className="grid grid-cols-1 gap-4">
+            {data.latestMemo.length > 0 ? (
+              data.latestMemo.map(renderPubCard)
+            ) : (
+              <div className="rounded-2xl border border-slate-100 bg-white p-8 text-center text-slate-500">
+                <p>Tidak ada MEMO terbaru</p>
+              </div>
+            )}
+          </div>
+        </section>
 
-      <div className="mb-8">
-        <div className="flex items-center justify-between mb-4">
-          <div>
-            <h2 className="text-xl font-bold text-slate-900">Featured Knowledge</h2>
+        <section aria-labelledby="featured-knowledge-heading" className="min-w-0">
+          <div className="mb-4">
+            <h2 id="featured-knowledge-heading" className="text-xl font-bold text-slate-900">Featured Knowledge</h2>
             <p className="text-sm text-slate-500">Curated content</p>
           </div>
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {data.featuredKnowledge.length > 0 ? (
-            data.featuredKnowledge.map(renderPubCard)
-          ) : (
-            <div className="col-span-3 bg-white rounded-2xl border border-slate-100 p-12 text-center text-slate-500">
-              <p>No featured knowledge available</p>
-            </div>
-          )}
-        </div>
+          <div className="grid grid-cols-1 gap-4">
+            {data.featuredKnowledge.length > 0 ? (
+              data.featuredKnowledge.map(renderPubCard)
+            ) : (
+              <div className="rounded-2xl border border-slate-100 bg-white p-8 text-center text-slate-500">
+                <p>No featured knowledge available</p>
+              </div>
+            )}
+          </div>
+        </section>
       </div>
 
       <div className="mb-8">

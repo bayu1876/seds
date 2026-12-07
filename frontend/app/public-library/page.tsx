@@ -317,10 +317,10 @@ export default function PublicLibraryPage() {
 
   return (
     <div className="bg-slate-50 min-h-screen">
-      <header className="bg-slate-900 text-white py-6 px-6 mb-6">
+      <header className="mb-6 px-6">
         <div className="max-w-7xl mx-auto">
-          <h1 className="text-2xl font-bold">Public Library</h1>
-          <p className="text-slate-400 text-sm">Curated Knowledge Portal</p>
+          <h1 className="text-2xl font-bold text-slate-900">Public Library</h1>
+          <p className="mt-1 text-sm text-slate-600">Curated Knowledge Portal</p>
         </div>
       </header>
 

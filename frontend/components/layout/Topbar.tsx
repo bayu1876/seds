@@ -4,16 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { API_URL, auth } from "@/lib/api";
-import { usePermissions } from "@/lib/permissions";
-
-const navItems = [
-  { name: "Dashboard", href: "/dashboard", icon: "📊", module: "document", action: "view" },
-  { name: "Documents", href: "/documents", icon: "📄", module: "document", action: "view" },
-  { name: "Public Library", href: "/public-library", icon: "📚", module: "document", action: "view" },
-  { name: "Favorites", href: "/favorites", icon: "⭐", module: "document", action: "view" },
-  { name: "Recent", href: "/recently-opened", icon: "🕒", module: "document", action: "view" },
-  { name: "Calendar", href: "/calendar", icon: "📅", module: "calendar", action: "view" },
-];
 
 function getToken() {
   return typeof window !== "undefined" ? localStorage.getItem("sed_token") : null;
@@ -27,7 +17,6 @@ export default function Topbar({
   const [user, setUser] = useState<any>(null);
   const [avatarUrl, setAvatarUrl] = useState<string | null>(null);
   const pathname = usePathname();
-  const { has } = usePermissions();
 
   useEffect(() => {
     const u = auth.getUser();
@@ -60,6 +49,10 @@ export default function Topbar({
 
   const displayName = user?.full_name || user?.username || "User";
   const initials = (displayName || "U").trim().charAt(0).toUpperCase();
+  const handleLogout = () => {
+    auth.logout();
+    window.location.href = "/login";
+  };
 
   return (
     <header className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200 h-16 flex items-center justify-between px-6">
@@ -80,47 +73,14 @@ export default function Topbar({
         </Link>
       </div>
 
-      <div className="hidden md:flex items-center gap-8">
-        <nav className="flex items-center gap-6">
-          {navItems
-            .filter((item) => has(item.module, item.action))
-            .map((item) => {
-              const isActive = pathname === item.href;
-              return (
-                <Link
-                  key={item.name}
-                  href={item.href}
-                  className={`flex items-center gap-2 text-sm font-medium transition-colors ${
-                    isActive
-                      ? "text-blue-600"
-                      : "text-slate-600 hover:text-slate-900"
-                  }`}
-                >
-                  <span>{item.icon}</span>
-                  {item.name}
-                </Link>
-              );
-            })}
-        </nav>
-
-        <div className="relative flex-1 max-w-md">
-          <input
-            type="text"
-            placeholder="Search documents..."
-            className="pl-10 pr-4 py-2 border border-slate-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:outline-none text-sm w-full"
-          />
-          <svg
-            className="absolute left-3 top-3 w-4 h-4 text-slate-400"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-        </div>
-      </div>
-
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2">
+        <button
+          type="button"
+          onClick={handleLogout}
+          className="rounded-md border border-red-100 bg-red-50 px-2.5 py-1.5 text-xs font-medium text-red-700 transition-colors hover:bg-red-100"
+        >
+          Logout
+        </button>
         <Link href="/profile" className="flex items-center gap-3 hover:bg-slate-50 rounded-lg px-2 py-1.5 transition-colors">
           <div className="hidden sm:flex items-center gap-2">
             <span className="text-sm font-medium text-slate-700 max-w-[160px] truncate">{displayName}</span>
