@@ -1,8 +1,20 @@
-import { createRequire } from "node:module";
 import prisma from "../config/prisma.js";
 
-const require = createRequire(import.meta.url);
-const webpush = require("web-push") as typeof import("web-push");
+type WebPushModule = {
+  setVapidDetails(subject: string, publicKey: string, privateKey: string): void;
+  sendNotification(
+    subscription: {
+      endpoint: string;
+      keys: { p256dh: string; auth: string };
+    },
+    payload: string,
+    options: { TTL: number; urgency: "normal" },
+  ): Promise<unknown>;
+};
+
+async function loadWebPush() {
+  return (await import("web-push")) as unknown as WebPushModule;
+}
 
 type NotificationPayload = {
   title: string;
@@ -57,6 +69,7 @@ export async function sendPushToSubscribers(payload: NotificationPayload) {
   const config = vapidConfig();
   if (!config) return;
 
+  const webpush = await loadWebPush();
   webpush.setVapidDetails(config.subject, config.publicKey, config.privateKey);
   const subscriptions = await prisma.pushSubscription.findMany({
     where: { user: { is_active: true, deleted_at: null } },
