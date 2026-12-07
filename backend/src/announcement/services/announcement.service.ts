@@ -1,4 +1,5 @@
 import { AnnouncementRepository } from "../repositories/announcement.repository.js";
+import { sendPushToSubscribers } from "../../push/push.service.js";
 
 type CreateInput = {
   title?: string | null;
@@ -54,7 +55,7 @@ export class AnnouncementService {
     if (starts_at && ends_at && ends_at < starts_at) {
       throw new Error("End date must be after start date");
     }
-    return this.repository.create({
+    const announcement = await this.repository.create({
       title: input.title?.trim() || null,
       content,
       is_active: input.is_active ?? true,
@@ -63,6 +64,19 @@ export class AnnouncementService {
       ends_at,
       created_by: input.created_by ?? null,
     });
+
+    if (announcement.is_active && (!starts_at || starts_at <= new Date())) {
+      void sendPushToSubscribers({
+        title: announcement.title?.trim() || "Pengumuman baru di SEDS",
+        body: content.replace(/\s+/g, " ").slice(0, 180),
+        url: "/dashboard",
+        tag: "announcement-" + announcement.id,
+      }).catch((error) => {
+        console.error("Could not send announcement push", error);
+      });
+    }
+
+    return announcement;
   }
 
   async update(id: string, input: UpdateInput) {

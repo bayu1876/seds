@@ -24,6 +24,7 @@ import dashboardRoutes from "./dashboard/dashboard.routes.js";
 import publicLibraryRoutes from "./public-library/routes/public-library.routes.js";
 import announcementRoutes from "./announcement/routes/announcement.routes.js";
 import calendarRoutes from "./calendar/routes/calendar.routes.js";
+import pushRoutes from "./push/push.routes.js";
 const app = express();
 
 app.use(express.json());
@@ -62,5 +63,6 @@ app.use("/api/dashboard", dashboardRoutes);
 app.use("/api/public-library", publicLibraryRoutes);
 app.use("/api/announcements", announcementRoutes);
 app.use("/api/calendar", calendarRoutes);
+app.use("/api/push", pushRoutes);
 
 export default app;

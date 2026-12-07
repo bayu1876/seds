@@ -325,6 +325,7 @@ export type UserWhereInput = {
   favorites?: Prisma.FavoriteListRelationFilter
   recentViews?: Prisma.RecentViewListRelationFilter
   publications?: Prisma.PublicationListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
   createdUserRoles?: Prisma.UserRoleListRelationFilter
   createdUserDepartments?: Prisma.UserDepartmentListRelationFilter
   createdRolePermissions?: Prisma.RolePermissionListRelationFilter
@@ -383,6 +384,7 @@ export type UserOrderByWithRelationInput = {
   favorites?: Prisma.FavoriteOrderByRelationAggregateInput
   recentViews?: Prisma.RecentViewOrderByRelationAggregateInput
   publications?: Prisma.PublicationOrderByRelationAggregateInput
+  pushSubscriptions?: Prisma.PushSubscriptionOrderByRelationAggregateInput
   createdUserRoles?: Prisma.UserRoleOrderByRelationAggregateInput
   createdUserDepartments?: Prisma.UserDepartmentOrderByRelationAggregateInput
   createdRolePermissions?: Prisma.RolePermissionOrderByRelationAggregateInput
@@ -444,6 +446,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   favorites?: Prisma.FavoriteListRelationFilter
   recentViews?: Prisma.RecentViewListRelationFilter
   publications?: Prisma.PublicationListRelationFilter
+  pushSubscriptions?: Prisma.PushSubscriptionListRelationFilter
   createdUserRoles?: Prisma.UserRoleListRelationFilter
   createdUserDepartments?: Prisma.UserDepartmentListRelationFilter
   createdRolePermissions?: Prisma.RolePermissionListRelationFilter
@@ -552,6 +555,7 @@ export type UserCreateInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -610,6 +614,7 @@ export type UserUncheckedCreateInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -668,6 +673,7 @@ export type UserUpdateInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -726,6 +732,7 @@ export type UserUncheckedUpdateInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1439,6 +1446,20 @@ export type UserUpdateOneWithoutAuditLogsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAuditLogsInput, Prisma.UserUpdateWithoutAuditLogsInput>, Prisma.UserUncheckedUpdateWithoutAuditLogsInput>
 }
 
+export type UserCreateNestedOneWithoutPushSubscriptionsInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPushSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutPushSubscriptionsNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutPushSubscriptionsInput
+  upsert?: Prisma.UserUpsertWithoutPushSubscriptionsInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutPushSubscriptionsInput, Prisma.UserUpdateWithoutPushSubscriptionsInput>, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
 export type UserCreateWithoutCreatedDepartmentsInput = {
   id?: string
   employee_number?: string | null
@@ -1489,6 +1510,7 @@ export type UserCreateWithoutCreatedDepartmentsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -1546,6 +1568,7 @@ export type UserUncheckedCreateWithoutCreatedDepartmentsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1608,6 +1631,7 @@ export type UserCreateWithoutUpdatedDepartmentsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -1665,6 +1689,7 @@ export type UserUncheckedCreateWithoutUpdatedDepartmentsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1727,6 +1752,7 @@ export type UserCreateWithoutDeletedDepartmentsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -1784,6 +1810,7 @@ export type UserUncheckedCreateWithoutDeletedDepartmentsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -1857,6 +1884,7 @@ export type UserUpdateWithoutCreatedDepartmentsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -1914,6 +1942,7 @@ export type UserUncheckedUpdateWithoutCreatedDepartmentsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -1982,6 +2011,7 @@ export type UserUpdateWithoutUpdatedDepartmentsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -2039,6 +2069,7 @@ export type UserUncheckedUpdateWithoutUpdatedDepartmentsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2107,6 +2138,7 @@ export type UserUpdateWithoutDeletedDepartmentsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -2164,6 +2196,7 @@ export type UserUncheckedUpdateWithoutDeletedDepartmentsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2221,6 +2254,7 @@ export type UserCreateWithoutCreatedRolesInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -2278,6 +2312,7 @@ export type UserUncheckedCreateWithoutCreatedRolesInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2340,6 +2375,7 @@ export type UserCreateWithoutUpdatedRolesInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -2397,6 +2433,7 @@ export type UserUncheckedCreateWithoutUpdatedRolesInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2459,6 +2496,7 @@ export type UserCreateWithoutDeletedRolesInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -2516,6 +2554,7 @@ export type UserUncheckedCreateWithoutDeletedRolesInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -2589,6 +2628,7 @@ export type UserUpdateWithoutCreatedRolesInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -2646,6 +2686,7 @@ export type UserUncheckedUpdateWithoutCreatedRolesInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2714,6 +2755,7 @@ export type UserUpdateWithoutUpdatedRolesInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -2771,6 +2813,7 @@ export type UserUncheckedUpdateWithoutUpdatedRolesInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2839,6 +2882,7 @@ export type UserUpdateWithoutDeletedRolesInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -2896,6 +2940,7 @@ export type UserUncheckedUpdateWithoutDeletedRolesInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -2953,6 +2998,7 @@ export type UserCreateWithoutCreatedPermissionsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -3010,6 +3056,7 @@ export type UserUncheckedCreateWithoutCreatedPermissionsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3072,6 +3119,7 @@ export type UserCreateWithoutUpdatedPermissionsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -3129,6 +3177,7 @@ export type UserUncheckedCreateWithoutUpdatedPermissionsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3191,6 +3240,7 @@ export type UserCreateWithoutDeletedPermissionsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -3248,6 +3298,7 @@ export type UserUncheckedCreateWithoutDeletedPermissionsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -3321,6 +3372,7 @@ export type UserUpdateWithoutCreatedPermissionsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -3378,6 +3430,7 @@ export type UserUncheckedUpdateWithoutCreatedPermissionsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3446,6 +3499,7 @@ export type UserUpdateWithoutUpdatedPermissionsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -3503,6 +3557,7 @@ export type UserUncheckedUpdateWithoutUpdatedPermissionsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3571,6 +3626,7 @@ export type UserUpdateWithoutDeletedPermissionsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -3628,6 +3684,7 @@ export type UserUncheckedUpdateWithoutDeletedPermissionsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -3686,6 +3743,7 @@ export type UserCreateWithoutCreatedRolePermissionsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
@@ -3743,6 +3801,7 @@ export type UserUncheckedCreateWithoutCreatedRolePermissionsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
@@ -3816,6 +3875,7 @@ export type UserUpdateWithoutCreatedRolePermissionsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
@@ -3873,6 +3933,7 @@ export type UserUncheckedUpdateWithoutCreatedRolePermissionsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
@@ -3930,6 +3991,7 @@ export type UserCreateWithoutUserRolesInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -3987,6 +4049,7 @@ export type UserUncheckedCreateWithoutUserRolesInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4049,6 +4112,7 @@ export type UserCreateWithoutCreatedUserRolesInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
@@ -4106,6 +4170,7 @@ export type UserUncheckedCreateWithoutCreatedUserRolesInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
@@ -4179,6 +4244,7 @@ export type UserUpdateWithoutUserRolesInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -4236,6 +4302,7 @@ export type UserUncheckedUpdateWithoutUserRolesInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4304,6 +4371,7 @@ export type UserUpdateWithoutCreatedUserRolesInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
@@ -4361,6 +4429,7 @@ export type UserUncheckedUpdateWithoutCreatedUserRolesInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
@@ -4418,6 +4487,7 @@ export type UserCreateWithoutUserDepartmentsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -4475,6 +4545,7 @@ export type UserUncheckedCreateWithoutUserDepartmentsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -4537,6 +4608,7 @@ export type UserCreateWithoutCreatedUserDepartmentsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
   userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
@@ -4594,6 +4666,7 @@ export type UserUncheckedCreateWithoutCreatedUserDepartmentsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
   userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
@@ -4667,6 +4740,7 @@ export type UserUpdateWithoutUserDepartmentsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -4724,6 +4798,7 @@ export type UserUncheckedUpdateWithoutUserDepartmentsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -4792,6 +4867,7 @@ export type UserUpdateWithoutCreatedUserDepartmentsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
   userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
@@ -4849,6 +4925,7 @@ export type UserUncheckedUpdateWithoutCreatedUserDepartmentsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
   userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
@@ -4905,6 +4982,7 @@ export type UserCreateWithoutCreatedCategoriesInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -4962,6 +5040,7 @@ export type UserUncheckedCreateWithoutCreatedCategoriesInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5024,6 +5103,7 @@ export type UserCreateWithoutUpdatedCategoriesInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -5081,6 +5161,7 @@ export type UserUncheckedCreateWithoutUpdatedCategoriesInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5143,6 +5224,7 @@ export type UserCreateWithoutDeletedCategoriesInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -5200,6 +5282,7 @@ export type UserUncheckedCreateWithoutDeletedCategoriesInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5273,6 +5356,7 @@ export type UserUpdateWithoutCreatedCategoriesInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -5330,6 +5414,7 @@ export type UserUncheckedUpdateWithoutCreatedCategoriesInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5398,6 +5483,7 @@ export type UserUpdateWithoutUpdatedCategoriesInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -5455,6 +5541,7 @@ export type UserUncheckedUpdateWithoutUpdatedCategoriesInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5523,6 +5610,7 @@ export type UserUpdateWithoutDeletedCategoriesInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -5580,6 +5668,7 @@ export type UserUncheckedUpdateWithoutDeletedCategoriesInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -5637,6 +5726,7 @@ export type UserCreateWithoutCreatedTagsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -5694,6 +5784,7 @@ export type UserUncheckedCreateWithoutCreatedTagsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5756,6 +5847,7 @@ export type UserCreateWithoutUpdatedTagsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -5813,6 +5905,7 @@ export type UserUncheckedCreateWithoutUpdatedTagsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -5875,6 +5968,7 @@ export type UserCreateWithoutDeletedTagsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -5932,6 +6026,7 @@ export type UserUncheckedCreateWithoutDeletedTagsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -6005,6 +6100,7 @@ export type UserUpdateWithoutCreatedTagsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -6062,6 +6158,7 @@ export type UserUncheckedUpdateWithoutCreatedTagsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6130,6 +6227,7 @@ export type UserUpdateWithoutUpdatedTagsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -6187,6 +6285,7 @@ export type UserUncheckedUpdateWithoutUpdatedTagsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6255,6 +6354,7 @@ export type UserUpdateWithoutDeletedTagsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -6312,6 +6412,7 @@ export type UserUncheckedUpdateWithoutDeletedTagsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6369,6 +6470,7 @@ export type UserCreateWithoutCreatedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -6426,6 +6528,7 @@ export type UserUncheckedCreateWithoutCreatedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -6488,6 +6591,7 @@ export type UserCreateWithoutUpdatedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -6545,6 +6649,7 @@ export type UserUncheckedCreateWithoutUpdatedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -6607,6 +6712,7 @@ export type UserCreateWithoutDeletedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -6664,6 +6770,7 @@ export type UserUncheckedCreateWithoutDeletedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -6737,6 +6844,7 @@ export type UserUpdateWithoutCreatedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -6794,6 +6902,7 @@ export type UserUncheckedUpdateWithoutCreatedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6862,6 +6971,7 @@ export type UserUpdateWithoutUpdatedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -6919,6 +7029,7 @@ export type UserUncheckedUpdateWithoutUpdatedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -6987,6 +7098,7 @@ export type UserUpdateWithoutDeletedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -7044,6 +7156,7 @@ export type UserUncheckedUpdateWithoutDeletedConfidentialLevelsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -7101,6 +7214,7 @@ export type UserCreateWithoutCreatedDocumentsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -7158,6 +7272,7 @@ export type UserUncheckedCreateWithoutCreatedDocumentsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -7220,6 +7335,7 @@ export type UserCreateWithoutUpdatedDocumentsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -7277,6 +7393,7 @@ export type UserUncheckedCreateWithoutUpdatedDocumentsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -7339,6 +7456,7 @@ export type UserCreateWithoutDeletedDocumentsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -7396,6 +7514,7 @@ export type UserUncheckedCreateWithoutDeletedDocumentsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -7469,6 +7588,7 @@ export type UserUpdateWithoutCreatedDocumentsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -7526,6 +7646,7 @@ export type UserUncheckedUpdateWithoutCreatedDocumentsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -7594,6 +7715,7 @@ export type UserUpdateWithoutUpdatedDocumentsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -7651,6 +7773,7 @@ export type UserUncheckedUpdateWithoutUpdatedDocumentsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -7719,6 +7842,7 @@ export type UserUpdateWithoutDeletedDocumentsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -7776,6 +7900,7 @@ export type UserUncheckedUpdateWithoutDeletedDocumentsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -7833,6 +7958,7 @@ export type UserCreateWithoutUploadedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -7890,6 +8016,7 @@ export type UserUncheckedCreateWithoutUploadedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -7952,6 +8079,7 @@ export type UserCreateWithoutCreatedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -8009,6 +8137,7 @@ export type UserUncheckedCreateWithoutCreatedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -8071,6 +8200,7 @@ export type UserCreateWithoutUpdatedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -8128,6 +8258,7 @@ export type UserUncheckedCreateWithoutUpdatedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -8190,6 +8321,7 @@ export type UserCreateWithoutDeletedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -8247,6 +8379,7 @@ export type UserUncheckedCreateWithoutDeletedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -8320,6 +8453,7 @@ export type UserUpdateWithoutUploadedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -8377,6 +8511,7 @@ export type UserUncheckedUpdateWithoutUploadedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -8445,6 +8580,7 @@ export type UserUpdateWithoutCreatedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -8502,6 +8638,7 @@ export type UserUncheckedUpdateWithoutCreatedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -8570,6 +8707,7 @@ export type UserUpdateWithoutUpdatedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -8627,6 +8765,7 @@ export type UserUncheckedUpdateWithoutUpdatedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -8695,6 +8834,7 @@ export type UserUpdateWithoutDeletedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -8752,6 +8892,7 @@ export type UserUncheckedUpdateWithoutDeletedDocumentVersionsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -8809,6 +8950,7 @@ export type UserCreateWithoutCreatedDocumentTagsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -8866,6 +9008,7 @@ export type UserUncheckedCreateWithoutCreatedDocumentTagsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -8939,6 +9082,7 @@ export type UserUpdateWithoutCreatedDocumentTagsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -8996,6 +9140,7 @@ export type UserUncheckedUpdateWithoutCreatedDocumentTagsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -9053,6 +9198,7 @@ export type UserCreateWithoutCreatedDocumentRelationsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -9110,6 +9256,7 @@ export type UserUncheckedCreateWithoutCreatedDocumentRelationsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -9183,6 +9330,7 @@ export type UserUpdateWithoutCreatedDocumentRelationsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -9240,6 +9388,7 @@ export type UserUncheckedUpdateWithoutCreatedDocumentRelationsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -9297,6 +9446,7 @@ export type UserCreateWithoutFavoritesInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -9354,6 +9504,7 @@ export type UserUncheckedCreateWithoutFavoritesInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -9427,6 +9578,7 @@ export type UserUpdateWithoutFavoritesInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -9484,6 +9636,7 @@ export type UserUncheckedUpdateWithoutFavoritesInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -9541,6 +9694,7 @@ export type UserCreateWithoutRecentViewsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -9598,6 +9752,7 @@ export type UserUncheckedCreateWithoutRecentViewsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -9671,6 +9826,7 @@ export type UserUpdateWithoutRecentViewsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -9728,6 +9884,7 @@ export type UserUncheckedUpdateWithoutRecentViewsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -9785,6 +9942,7 @@ export type UserCreateWithoutPublicationsInput = {
   auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -9842,6 +10000,7 @@ export type UserUncheckedCreateWithoutPublicationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -9915,6 +10074,7 @@ export type UserUpdateWithoutPublicationsInput = {
   auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -9972,6 +10132,7 @@ export type UserUncheckedUpdateWithoutPublicationsInput = {
   auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -10029,6 +10190,7 @@ export type UserCreateWithoutAuditLogsInput = {
   favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
@@ -10086,6 +10248,7 @@ export type UserUncheckedCreateWithoutAuditLogsInput = {
   favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
   recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
   publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedCreateNestedManyWithoutUserInput
   createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
@@ -10159,6 +10322,7 @@ export type UserUpdateWithoutAuditLogsInput = {
   favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
@@ -10216,6 +10380,255 @@ export type UserUncheckedUpdateWithoutAuditLogsInput = {
   favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
   recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
   publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
+  pushSubscriptions?: Prisma.PushSubscriptionUncheckedUpdateManyWithoutUserNestedInput
+  createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutUserNestedInput
+  userDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutUserNestedInput
+}
+
+export type UserCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  employee_number?: string | null
+  username: string
+  password_hash: string
+  full_name: string
+  email?: string | null
+  phone?: string | null
+  job_title?: string | null
+  avatar?: string | null
+  last_login_at?: Date | string | null
+  password_changed_at?: Date | string | null
+  must_change_password?: boolean
+  is_active?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  created_by?: string | null
+  updated_by?: string | null
+  deleted_by?: string | null
+  createdDepartments?: Prisma.DepartmentCreateNestedManyWithoutCreatedByInput
+  updatedDepartments?: Prisma.DepartmentCreateNestedManyWithoutUpdatedByInput
+  deletedDepartments?: Prisma.DepartmentCreateNestedManyWithoutDeletedByInput
+  createdRoles?: Prisma.RoleCreateNestedManyWithoutCreatedByInput
+  updatedRoles?: Prisma.RoleCreateNestedManyWithoutUpdatedByInput
+  deletedRoles?: Prisma.RoleCreateNestedManyWithoutDeletedByInput
+  createdPermissions?: Prisma.PermissionCreateNestedManyWithoutCreatedByInput
+  updatedPermissions?: Prisma.PermissionCreateNestedManyWithoutUpdatedByInput
+  deletedPermissions?: Prisma.PermissionCreateNestedManyWithoutDeletedByInput
+  createdCategories?: Prisma.CategoryCreateNestedManyWithoutCreatedByInput
+  updatedCategories?: Prisma.CategoryCreateNestedManyWithoutUpdatedByInput
+  deletedCategories?: Prisma.CategoryCreateNestedManyWithoutDeletedByInput
+  createdTags?: Prisma.TagCreateNestedManyWithoutCreatedByInput
+  updatedTags?: Prisma.TagCreateNestedManyWithoutUpdatedByInput
+  deletedTags?: Prisma.TagCreateNestedManyWithoutDeletedByInput
+  createdConfidentialLevels?: Prisma.ConfidentialLevelCreateNestedManyWithoutCreatedByInput
+  updatedConfidentialLevels?: Prisma.ConfidentialLevelCreateNestedManyWithoutUpdatedByInput
+  deletedConfidentialLevels?: Prisma.ConfidentialLevelCreateNestedManyWithoutDeletedByInput
+  createdDocuments?: Prisma.DocumentCreateNestedManyWithoutCreatedByInput
+  updatedDocuments?: Prisma.DocumentCreateNestedManyWithoutUpdatedByInput
+  deletedDocuments?: Prisma.DocumentCreateNestedManyWithoutDeletedByInput
+  createdDocumentVersions?: Prisma.DocumentVersionCreateNestedManyWithoutCreatedByInput
+  updatedDocumentVersions?: Prisma.DocumentVersionCreateNestedManyWithoutUpdatedByInput
+  deletedDocumentVersions?: Prisma.DocumentVersionCreateNestedManyWithoutDeletedByInput
+  uploadedDocumentVersions?: Prisma.DocumentVersionCreateNestedManyWithoutUploadedByInput
+  createdDocumentTags?: Prisma.DocumentTagCreateNestedManyWithoutCreatedByInput
+  createdDocumentRelations?: Prisma.DocumentRelationCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteCreateNestedManyWithoutUserInput
+  recentViews?: Prisma.RecentViewCreateNestedManyWithoutUserInput
+  publications?: Prisma.PublicationCreateNestedManyWithoutUserInput
+  createdUserRoles?: Prisma.UserRoleCreateNestedManyWithoutCreatedByInput
+  createdUserDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutCreatedByInput
+  createdRolePermissions?: Prisma.RolePermissionCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleCreateNestedManyWithoutUserInput
+  userDepartments?: Prisma.UserDepartmentCreateNestedManyWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutPushSubscriptionsInput = {
+  id?: string
+  employee_number?: string | null
+  username: string
+  password_hash: string
+  full_name: string
+  email?: string | null
+  phone?: string | null
+  job_title?: string | null
+  avatar?: string | null
+  last_login_at?: Date | string | null
+  password_changed_at?: Date | string | null
+  must_change_password?: boolean
+  is_active?: boolean
+  created_at?: Date | string
+  updated_at?: Date | string
+  deleted_at?: Date | string | null
+  created_by?: string | null
+  updated_by?: string | null
+  deleted_by?: string | null
+  createdDepartments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedDepartments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutUpdatedByInput
+  deletedDepartments?: Prisma.DepartmentUncheckedCreateNestedManyWithoutDeletedByInput
+  createdRoles?: Prisma.RoleUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedRoles?: Prisma.RoleUncheckedCreateNestedManyWithoutUpdatedByInput
+  deletedRoles?: Prisma.RoleUncheckedCreateNestedManyWithoutDeletedByInput
+  createdPermissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedPermissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutUpdatedByInput
+  deletedPermissions?: Prisma.PermissionUncheckedCreateNestedManyWithoutDeletedByInput
+  createdCategories?: Prisma.CategoryUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedCategories?: Prisma.CategoryUncheckedCreateNestedManyWithoutUpdatedByInput
+  deletedCategories?: Prisma.CategoryUncheckedCreateNestedManyWithoutDeletedByInput
+  createdTags?: Prisma.TagUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedTags?: Prisma.TagUncheckedCreateNestedManyWithoutUpdatedByInput
+  deletedTags?: Prisma.TagUncheckedCreateNestedManyWithoutDeletedByInput
+  createdConfidentialLevels?: Prisma.ConfidentialLevelUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedConfidentialLevels?: Prisma.ConfidentialLevelUncheckedCreateNestedManyWithoutUpdatedByInput
+  deletedConfidentialLevels?: Prisma.ConfidentialLevelUncheckedCreateNestedManyWithoutDeletedByInput
+  createdDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutUpdatedByInput
+  deletedDocuments?: Prisma.DocumentUncheckedCreateNestedManyWithoutDeletedByInput
+  createdDocumentVersions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutCreatedByInput
+  updatedDocumentVersions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutUpdatedByInput
+  deletedDocumentVersions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutDeletedByInput
+  uploadedDocumentVersions?: Prisma.DocumentVersionUncheckedCreateNestedManyWithoutUploadedByInput
+  createdDocumentTags?: Prisma.DocumentTagUncheckedCreateNestedManyWithoutCreatedByInput
+  createdDocumentRelations?: Prisma.DocumentRelationUncheckedCreateNestedManyWithoutCreatedByInput
+  auditLogs?: Prisma.AuditLogUncheckedCreateNestedManyWithoutUserInput
+  favorites?: Prisma.FavoriteUncheckedCreateNestedManyWithoutUserInput
+  recentViews?: Prisma.RecentViewUncheckedCreateNestedManyWithoutUserInput
+  publications?: Prisma.PublicationUncheckedCreateNestedManyWithoutUserInput
+  createdUserRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutCreatedByInput
+  createdUserDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutCreatedByInput
+  createdRolePermissions?: Prisma.RolePermissionUncheckedCreateNestedManyWithoutCreatedByInput
+  userRoles?: Prisma.UserRoleUncheckedCreateNestedManyWithoutUserInput
+  userDepartments?: Prisma.UserDepartmentUncheckedCreateNestedManyWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutPushSubscriptionsInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+}
+
+export type UserUpsertWithoutPushSubscriptionsInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutPushSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutPushSubscriptionsInput, Prisma.UserUncheckedCreateWithoutPushSubscriptionsInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutPushSubscriptionsInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutPushSubscriptionsInput, Prisma.UserUncheckedUpdateWithoutPushSubscriptionsInput>
+}
+
+export type UserUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employee_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  job_title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  password_changed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  must_change_password?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDepartments?: Prisma.DepartmentUpdateManyWithoutCreatedByNestedInput
+  updatedDepartments?: Prisma.DepartmentUpdateManyWithoutUpdatedByNestedInput
+  deletedDepartments?: Prisma.DepartmentUpdateManyWithoutDeletedByNestedInput
+  createdRoles?: Prisma.RoleUpdateManyWithoutCreatedByNestedInput
+  updatedRoles?: Prisma.RoleUpdateManyWithoutUpdatedByNestedInput
+  deletedRoles?: Prisma.RoleUpdateManyWithoutDeletedByNestedInput
+  createdPermissions?: Prisma.PermissionUpdateManyWithoutCreatedByNestedInput
+  updatedPermissions?: Prisma.PermissionUpdateManyWithoutUpdatedByNestedInput
+  deletedPermissions?: Prisma.PermissionUpdateManyWithoutDeletedByNestedInput
+  createdCategories?: Prisma.CategoryUpdateManyWithoutCreatedByNestedInput
+  updatedCategories?: Prisma.CategoryUpdateManyWithoutUpdatedByNestedInput
+  deletedCategories?: Prisma.CategoryUpdateManyWithoutDeletedByNestedInput
+  createdTags?: Prisma.TagUpdateManyWithoutCreatedByNestedInput
+  updatedTags?: Prisma.TagUpdateManyWithoutUpdatedByNestedInput
+  deletedTags?: Prisma.TagUpdateManyWithoutDeletedByNestedInput
+  createdConfidentialLevels?: Prisma.ConfidentialLevelUpdateManyWithoutCreatedByNestedInput
+  updatedConfidentialLevels?: Prisma.ConfidentialLevelUpdateManyWithoutUpdatedByNestedInput
+  deletedConfidentialLevels?: Prisma.ConfidentialLevelUpdateManyWithoutDeletedByNestedInput
+  createdDocuments?: Prisma.DocumentUpdateManyWithoutCreatedByNestedInput
+  updatedDocuments?: Prisma.DocumentUpdateManyWithoutUpdatedByNestedInput
+  deletedDocuments?: Prisma.DocumentUpdateManyWithoutDeletedByNestedInput
+  createdDocumentVersions?: Prisma.DocumentVersionUpdateManyWithoutCreatedByNestedInput
+  updatedDocumentVersions?: Prisma.DocumentVersionUpdateManyWithoutUpdatedByNestedInput
+  deletedDocumentVersions?: Prisma.DocumentVersionUpdateManyWithoutDeletedByNestedInput
+  uploadedDocumentVersions?: Prisma.DocumentVersionUpdateManyWithoutUploadedByNestedInput
+  createdDocumentTags?: Prisma.DocumentTagUpdateManyWithoutCreatedByNestedInput
+  createdDocumentRelations?: Prisma.DocumentRelationUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteUpdateManyWithoutUserNestedInput
+  recentViews?: Prisma.RecentViewUpdateManyWithoutUserNestedInput
+  publications?: Prisma.PublicationUpdateManyWithoutUserNestedInput
+  createdUserRoles?: Prisma.UserRoleUpdateManyWithoutCreatedByNestedInput
+  createdUserDepartments?: Prisma.UserDepartmentUpdateManyWithoutCreatedByNestedInput
+  createdRolePermissions?: Prisma.RolePermissionUpdateManyWithoutCreatedByNestedInput
+  userRoles?: Prisma.UserRoleUpdateManyWithoutUserNestedInput
+  userDepartments?: Prisma.UserDepartmentUpdateManyWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutPushSubscriptionsInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employee_number?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  username?: Prisma.StringFieldUpdateOperationsInput | string
+  password_hash?: Prisma.StringFieldUpdateOperationsInput | string
+  full_name?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  job_title?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  avatar?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  last_login_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  password_changed_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  must_change_password?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  is_active?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  created_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updated_at?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  deleted_at?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  created_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  updated_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deleted_by?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdDepartments?: Prisma.DepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedDepartments?: Prisma.DepartmentUncheckedUpdateManyWithoutUpdatedByNestedInput
+  deletedDepartments?: Prisma.DepartmentUncheckedUpdateManyWithoutDeletedByNestedInput
+  createdRoles?: Prisma.RoleUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedRoles?: Prisma.RoleUncheckedUpdateManyWithoutUpdatedByNestedInput
+  deletedRoles?: Prisma.RoleUncheckedUpdateManyWithoutDeletedByNestedInput
+  createdPermissions?: Prisma.PermissionUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedPermissions?: Prisma.PermissionUncheckedUpdateManyWithoutUpdatedByNestedInput
+  deletedPermissions?: Prisma.PermissionUncheckedUpdateManyWithoutDeletedByNestedInput
+  createdCategories?: Prisma.CategoryUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedCategories?: Prisma.CategoryUncheckedUpdateManyWithoutUpdatedByNestedInput
+  deletedCategories?: Prisma.CategoryUncheckedUpdateManyWithoutDeletedByNestedInput
+  createdTags?: Prisma.TagUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedTags?: Prisma.TagUncheckedUpdateManyWithoutUpdatedByNestedInput
+  deletedTags?: Prisma.TagUncheckedUpdateManyWithoutDeletedByNestedInput
+  createdConfidentialLevels?: Prisma.ConfidentialLevelUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedConfidentialLevels?: Prisma.ConfidentialLevelUncheckedUpdateManyWithoutUpdatedByNestedInput
+  deletedConfidentialLevels?: Prisma.ConfidentialLevelUncheckedUpdateManyWithoutDeletedByNestedInput
+  createdDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutUpdatedByNestedInput
+  deletedDocuments?: Prisma.DocumentUncheckedUpdateManyWithoutDeletedByNestedInput
+  createdDocumentVersions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutCreatedByNestedInput
+  updatedDocumentVersions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutUpdatedByNestedInput
+  deletedDocumentVersions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutDeletedByNestedInput
+  uploadedDocumentVersions?: Prisma.DocumentVersionUncheckedUpdateManyWithoutUploadedByNestedInput
+  createdDocumentTags?: Prisma.DocumentTagUncheckedUpdateManyWithoutCreatedByNestedInput
+  createdDocumentRelations?: Prisma.DocumentRelationUncheckedUpdateManyWithoutCreatedByNestedInput
+  auditLogs?: Prisma.AuditLogUncheckedUpdateManyWithoutUserNestedInput
+  favorites?: Prisma.FavoriteUncheckedUpdateManyWithoutUserNestedInput
+  recentViews?: Prisma.RecentViewUncheckedUpdateManyWithoutUserNestedInput
+  publications?: Prisma.PublicationUncheckedUpdateManyWithoutUserNestedInput
   createdUserRoles?: Prisma.UserRoleUncheckedUpdateManyWithoutCreatedByNestedInput
   createdUserDepartments?: Prisma.UserDepartmentUncheckedUpdateManyWithoutCreatedByNestedInput
   createdRolePermissions?: Prisma.RolePermissionUncheckedUpdateManyWithoutCreatedByNestedInput
@@ -10260,6 +10673,7 @@ export type UserCountOutputType = {
   favorites: number
   recentViews: number
   publications: number
+  pushSubscriptions: number
   createdUserRoles: number
   createdUserDepartments: number
   createdRolePermissions: number
@@ -10299,6 +10713,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   favorites?: boolean | UserCountOutputTypeCountFavoritesArgs
   recentViews?: boolean | UserCountOutputTypeCountRecentViewsArgs
   publications?: boolean | UserCountOutputTypeCountPublicationsArgs
+  pushSubscriptions?: boolean | UserCountOutputTypeCountPushSubscriptionsArgs
   createdUserRoles?: boolean | UserCountOutputTypeCountCreatedUserRolesArgs
   createdUserDepartments?: boolean | UserCountOutputTypeCountCreatedUserDepartmentsArgs
   createdRolePermissions?: boolean | UserCountOutputTypeCountCreatedRolePermissionsArgs
@@ -10536,6 +10951,13 @@ export type UserCountOutputTypeCountPublicationsArgs<ExtArgs extends runtime.Typ
 /**
  * UserCountOutputType without action
  */
+export type UserCountOutputTypeCountPushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.PushSubscriptionWhereInput
+}
+
+/**
+ * UserCountOutputType without action
+ */
 export type UserCountOutputTypeCountCreatedUserRolesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   where?: Prisma.UserRoleWhereInput
 }
@@ -10620,6 +11042,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   favorites?: boolean | Prisma.User$favoritesArgs<ExtArgs>
   recentViews?: boolean | Prisma.User$recentViewsArgs<ExtArgs>
   publications?: boolean | Prisma.User$publicationsArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
   createdUserRoles?: boolean | Prisma.User$createdUserRolesArgs<ExtArgs>
   createdUserDepartments?: boolean | Prisma.User$createdUserDepartmentsArgs<ExtArgs>
   createdRolePermissions?: boolean | Prisma.User$createdRolePermissionsArgs<ExtArgs>
@@ -10727,6 +11150,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   favorites?: boolean | Prisma.User$favoritesArgs<ExtArgs>
   recentViews?: boolean | Prisma.User$recentViewsArgs<ExtArgs>
   publications?: boolean | Prisma.User$publicationsArgs<ExtArgs>
+  pushSubscriptions?: boolean | Prisma.User$pushSubscriptionsArgs<ExtArgs>
   createdUserRoles?: boolean | Prisma.User$createdUserRolesArgs<ExtArgs>
   createdUserDepartments?: boolean | Prisma.User$createdUserDepartmentsArgs<ExtArgs>
   createdRolePermissions?: boolean | Prisma.User$createdRolePermissionsArgs<ExtArgs>
@@ -10771,6 +11195,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     favorites: Prisma.$FavoritePayload<ExtArgs>[]
     recentViews: Prisma.$RecentViewPayload<ExtArgs>[]
     publications: Prisma.$PublicationPayload<ExtArgs>[]
+    pushSubscriptions: Prisma.$PushSubscriptionPayload<ExtArgs>[]
     createdUserRoles: Prisma.$UserRolePayload<ExtArgs>[]
     createdUserDepartments: Prisma.$UserDepartmentPayload<ExtArgs>[]
     createdRolePermissions: Prisma.$RolePermissionPayload<ExtArgs>[]
@@ -11222,6 +11647,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   favorites<T extends Prisma.User$favoritesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$favoritesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$FavoritePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   recentViews<T extends Prisma.User$recentViewsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$recentViewsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RecentViewPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   publications<T extends Prisma.User$publicationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$publicationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PublicationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  pushSubscriptions<T extends Prisma.User$pushSubscriptionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$pushSubscriptionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$PushSubscriptionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdUserRoles<T extends Prisma.User$createdUserRolesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdUserRolesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserRolePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdUserDepartments<T extends Prisma.User$createdUserDepartmentsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdUserDepartmentsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$UserDepartmentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   createdRolePermissions<T extends Prisma.User$createdRolePermissionsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$createdRolePermissionsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$RolePermissionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -12409,6 +12835,30 @@ export type User$publicationsArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   distinct?: Prisma.PublicationScalarFieldEnum | Prisma.PublicationScalarFieldEnum[]
+}
+
+/**
+ * User.pushSubscriptions
+ */
+export type User$pushSubscriptionsArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the PushSubscription
+   */
+  select?: Prisma.PushSubscriptionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the PushSubscription
+   */
+  omit?: Prisma.PushSubscriptionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.PushSubscriptionInclude<ExtArgs> | null
+  where?: Prisma.PushSubscriptionWhereInput
+  orderBy?: Prisma.PushSubscriptionOrderByWithRelationInput | Prisma.PushSubscriptionOrderByWithRelationInput[]
+  cursor?: Prisma.PushSubscriptionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.PushSubscriptionScalarFieldEnum | Prisma.PushSubscriptionScalarFieldEnum[]
 }
 
 /**

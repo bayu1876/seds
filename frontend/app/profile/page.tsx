@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { API_URL, api, auth } from "@/lib/api";
+import PushNotificationSettings from "@/components/notifications/PushNotificationSettings";
 
 interface Role { id: string; code: string; name: string }
 interface Dept { id: string; code: string; name: string }
@@ -170,6 +171,13 @@ export default function ProfilePage() {
 
       {error && <div className="mb-4 p-4 rounded bg-red-50 text-red-700 border border-red-100 text-sm">{error}</div>}
       {success && <div className="mb-4 p-4 rounded bg-green-50 text-green-700 border border-green-100 text-sm">{success}</div>}
+
+      <section className="mb-6 rounded-lg border border-slate-200 bg-white p-6">
+        <h2 className="text-lg font-semibold text-slate-900">Notifikasi Push</h2>
+        <div className="mt-3">
+          <PushNotificationSettings />
+        </div>
+      </section>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div className="space-y-6">
